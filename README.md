@@ -53,3 +53,5 @@ See [evaluation/approaches.md](evaluation/approaches.md) for the two-path compar
 Build the template with `python infra/build_template.py`. Verify the account, region, quotas, security controls and cost before deployment. Use `aws lambda invoke` with a JSON event such as `{"service":"wellness consultation"}` to test it. Budget alerts and durable audit logging must be set up separately; alerts are not a hard spending cap.
 
 The GitHub Actions workflow at `.github/workflows/test.yml` runs the local tests when this directory is used as the root of a GitHub repository. It does not deploy to AWS or require credentials.
+
+An optional `answer` mode is being prepared locally. It sends only retrieved synthetic facts to an approved Bedrock model, limits output to 128 tokens and returns source records separately. It is not yet deployed or verified against a live model. Model-generated text can be wrong and must not be used as clinical advice. The selected Asia-Pacific inference profile can process prompts outside the source region.
