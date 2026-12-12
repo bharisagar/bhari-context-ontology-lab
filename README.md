@@ -10,7 +10,7 @@ A local, synthetic-data proof of concept for an AI platform context layer. The p
 - Validation rejects invalid ontology relationships and references.
 - Automated tests cover retrieval, missing data, validation, and the API.
 
-This is a deterministic local prototype. It does not call an AI model, deploy AWS resources, implement production authentication, or run the accelerator. It is not a production or clinical system.
+This is a deterministic prototype. It does not call an AI model, implement production authentication, or run the accelerator. It is not a production or clinical system.
 
 ## Run locally
 
@@ -42,8 +42,14 @@ Context API -> validated ontology -> synthetic knowledge graph
        +---- response + citation <--------+
 ```
 
-An AI model, workflow, registry, identity, persistent audit, and AWS deployment are future components, not yet implemented.
+An AI model, workflow, registry, application identity, and persistent audit are future components, not yet implemented. `lambda_handler.py` provides an IAM-authorized Lambda invocation adapter; it does not expose a URL.
 
-See [evaluation/approaches.md](evaluation/approaches.md) for the two-path comparison and [evaluation/aws-readiness.md](evaluation/aws-readiness.md) for the checks before using AWS. The project has a $100 total PoC budget; no cloud resources are created by this project.
+See [evaluation/approaches.md](evaluation/approaches.md) for the two-path comparison and [evaluation/aws-readiness.md](evaluation/aws-readiness.md) for the checks before using AWS. The project has a $100 total PoC budget. A deployed Lambda and its logs can incur AWS charges.
+
+## AWS deployment
+
+`infra/build_template.py` generates a CloudFormation template containing a Lambda function, execution role and seven-day log group. The function is invoked through IAM and has no public endpoint. It uses the account's shared Lambda concurrency quota because the initial reservation could not be created with the current account quota. The function has no individual concurrency cap; this is a known cost and availability risk.
+
+Build the template with `python infra/build_template.py`. Verify the account, region, quotas, security controls and cost before deployment. Use `aws lambda invoke` with a JSON event such as `{"service":"wellness consultation"}` to test it. Budget alerts and durable audit logging must be set up separately; alerts are not a hard spending cap.
 
 The GitHub Actions workflow at `.github/workflows/test.yml` runs the local tests when this directory is used as the root of a GitHub repository. It does not deploy to AWS or require credentials.

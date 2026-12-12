@@ -11,4 +11,4 @@ Before implementation in AWS:
 5. Verify service and model availability, quotas, permissions, and whether inference leaves the region.
 6. Use synthetic data only. Do not create cloud resources until the design and estimated cost are reviewed.
 
-No AWS authentication, deployment, or cloud resources are included in the current project.
+The project includes a small CloudFormation-generated Lambda deployment. AWS authentication and budget notifications are managed outside the repository. The full accelerator is not deployed.

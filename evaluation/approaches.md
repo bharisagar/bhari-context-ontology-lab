@@ -6,7 +6,7 @@ Choose a context implementation for an India-focused platform after comparing a 
 
 | Criterion | Custom context layer | Context Ontology Accelerator |
 | --- | --- | --- |
-| Current status | Minimal local prototype implemented | Not deployed or validated in this project |
+| Current status | Minimal prototype deployed for evaluation | Not deployed or validated in this project |
 | Ontology | Small local JSON model; not OWL/RDF | Review the accelerator's ontology and graph features against requirements |
 | Retrieval | Exact service-name lookup with a sample source | Validate supported discovery, retrieval and citations hands-on |
 | Mumbai | Local prototype is region-independent; cloud design not yet built | Check every dependency, model, region, AZ and account quota; AWS documentation says only us-east-1 was tested |
@@ -23,7 +23,7 @@ Choose a context implementation for an India-focused platform after comparing a 
 5. Evaluate identity, audit, updates, deletion, monitoring, cost and failure behavior.
 6. Record setup time, actual resource usage and limitations.
 
-The current local prototype only completes items 1–4 in a basic form. It has no production identity, persistence, audit or high availability. The accelerator remains untested; do not treat its described capabilities as verified results.
+The current prototype only completes items 1–4 in a basic form. It has no production identity, persistence, audit or high availability. The accelerator remains untested; do not treat its described capabilities as verified results.
 
 ## Cost and approval gate
 
