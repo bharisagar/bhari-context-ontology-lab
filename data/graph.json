@@ -1,0 +1,12 @@
+{
+  "entities": [
+    {"id": "provider-1", "type": "Provider", "name": "Sample Provider A"},
+    {"id": "provider-2", "type": "Provider", "name": "Sample Provider B"},
+    {"id": "service-1", "type": "Service", "name": "Wellness consultation"},
+    {"id": "service-2", "type": "Service", "name": "Nutrition consultation"}
+  ],
+  "relationships": [
+    {"from": "provider-1", "type": "offers", "to": "service-1", "source": "synthetic-service-catalog-v1"},
+    {"from": "provider-2", "type": "offers", "to": "service-2", "source": "synthetic-service-catalog-v1"}
+  ]
+}

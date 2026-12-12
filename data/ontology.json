@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "types": ["Person", "Provider", "Service"],
+  "relationships": {
+    "offers": {"from": "Provider", "to": "Service"},
+    "requests": {"from": "Person", "to": "Service"}
+  }
+}
